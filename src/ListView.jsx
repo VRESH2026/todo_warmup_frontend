@@ -10,7 +10,7 @@ export default function ListView() {
   const [list, setList] = useState(null)
   const [title, setTitle] = useState('')
   const [error, setError] = useState('')
-  const [editing, setEditing] = useState(null) // { id, title }
+  const [editing, setEditing] = useState(null)
   const [filter, setFilter] = useState('All')
   const [clearing, setClearing] = useState(false)
 
@@ -55,7 +55,7 @@ export default function ListView() {
       <main className="page">
         <Link to="/" className="back">← All lists</Link>
         <h1 className="title">{list.name}</h1>
-        <p className="count"><span>{open.length}</span> open · {done.length} done</p>
+        <p className="count" aria-live="polite"><span>{open.length}</span> open · {done.length} done</p>
 
         <form className="add" onSubmit={add}>
           <input placeholder="Add an item…" value={title} onChange={(e) => setTitle(e.target.value)} aria-label="New item" />
@@ -65,7 +65,7 @@ export default function ListView() {
 
         {list.items.length > 0 && (
           <div className="bar">
-            <div className="tabs" role="tablist">
+            <div className="tabs" role="tablist" aria-label="Filter items">
               {FILTERS.map((f) => (
                 <button key={f} role="tab" aria-selected={filter === f}
                   className={'tab' + (filter === f ? ' on' : '')} onClick={() => setFilter(f)}>{f}</button>
@@ -97,7 +97,7 @@ export default function ListView() {
                         <span className="box" />
                         <span className="text">{i.title}</span>
                       </label>
-                      <button className="btn ghost sm" onClick={() => setEditing({ id: i.id, title: i.title })}>Edit</button>
+                      <button className="btn ghost sm" onClick={() => setEditing({ id: i.id, title: i.title })} aria-label={`Edit "${i.title}"`}>Edit</button>
                       <button className="btn ghost sm danger" onClick={() => del(i)} aria-label={`Delete "${i.title}"`}>Delete</button>
                     </>
                   )}
@@ -106,7 +106,7 @@ export default function ListView() {
             </ul>
           )}
       </main>
-      {clearing && <Confirm text={`Delete ${done.length} completed item(s)?`} onYes={clearDone} onNo={() => setClearing(false)} />}
+      {clearing && <Confirm title="Clear completed?" text={`Delete ${done.length} completed item(s)?`} onYes={clearDone} onNo={() => setClearing(false)} />}
     </>
   )
 }
